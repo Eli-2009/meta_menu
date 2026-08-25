@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lezzet Restoranı - Menyu</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #fafafa; color: #333; line-height: 1.6; transition: background 0.3s, color 0.3s; }
+
+    /* HEADER */
+    header {
+      background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1170') center/cover;
+      color: white;
+      padding: 60px 20px;
+      text-align: center;
+      position: relative; /* dark mode düyməsi üçün */
+    }
+    header h1 { font-size: 2.8rem; margin-bottom: 10px; }
+    header p { font-size: 1.2rem; opacity: 0.9; }
+    nav { margin-top: 20px; }
+    nav a {
+      color: white; text-decoration: none; margin: 0 15px; font-weight: 500;
+      transition: 0.3s;
+    }
+    nav a:hover { color: #ffb400; }
+
+    /* FİLTR DÜYMƏLƏRİ */
+    .filter-buttons {
+      display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;
+      margin-bottom: 30px;
+    }
+    .filter-btn {
+      padding: 10px 20px; border: 2px solid #ffb400; background: transparent;
+      border-radius: 25px; cursor: pointer; font-weight: 600; transition: 0.3s;
+      color: #333;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: #ffb400; color: white;
+    }
+
+    /* MENU SECTION */
+    .container { max-width: 1200px; margin: 40px auto; padding: 0 20px; }
+    .category-title {
+      font-size: 2rem; margin: 40px 0 20px; border-left: 5px solid #ffb400; padding-left: 15px;
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+    .menu-item {
+      background: white; border-radius: 12px; overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      transition: transform 0.3s;
+    }
+    .menu-item:hover { transform: translateY(-5px); }
+    .menu-item img { width: 100%; height: 200px; object-fit: cover; }
+    .menu-info { padding: 15px; }
+    .menu-info h3 { font-size: 1.2rem; margin-bottom: 8px; }
+    .menu-info p { font-size: 0.9rem; color: #666; margin-bottom: 10px; }
+    .price { font-size: 1.3rem; font-weight: bold; color: #e63946; }
+
+    /* FOOTER */
+    footer {
+      background: #222; color: #ddd; padding: 40px 20px; margin-top: 60px;
+      transition: background 0.3s;
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px;
+      max-width: 1200px; margin: auto;
+    }
+    footer h3 { color: #ffb400; margin-bottom: 15px; }
+    footer a { color: #ddd; text-decoration: none; display: block; margin: 8px 0; }
+    footer a:hover { color: #ffb400; }
+    .copyright { text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px solid #444; font-size: 0.9rem; }
+
+    /* DARK MODE */
+    body.dark { background: #121212; color: #eee; }
+    body.dark .menu-item { background: #1e1e1e; box-shadow: 0 4px 12px rgba(255,255,255,0.05); }
+    body.dark .menu-info p { color: #aaa; }
+    body.dark footer { background: #000; }
+    body.dark .filter-btn { border-color: #ffb400; color: #eee; }
+    body.dark .filter-btn.active { color: #121212; }
+    body.dark .category-title { color: #eee; }
+
+    /* DARK MODE DÜYMƏSİ */
+    .theme-toggle {
+      position: absolute; top: 20px; right: 20px;
+      background: rgba(255,255,255,0.2); border: none; border-radius: 50%;
+      width: 45px; height: 45px; font-size: 1.5rem; cursor: pointer; color: white;
+    }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+      header h1 { font-size: 2rem; }
+      nav a { display: inline-block; margin: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <button class="theme-toggle" id="themeToggle">🌙</button>
+    <h1>Lezzet Restoranı</h1>
+    <p>Ənənəvi dad, müasir təqdimat</p>
+    <nav>
+      <a href="#menu">Menyu</a>
+      <a href="#about">Haqqımızda</a>
+      <a href="#contact">Əlaqə</a>
+    </nav>
+  </header>
+
+  <!-- MENU -->
+  <div class="container" id="menu">
+    
+    <!-- FİLTR DÜYMƏLƏRİ -->
+    <div class="filter-buttons">
+      <button class="filter-btn active" data-filter="all">Hamısı</button>
+      <button class="filter-btn" data-filter="sehər">Səhər yeməkləri</button>
+      <button class="filter-btn" data-filter="salat">Salatlar</button>
+      <button class="filter-btn" data-filter="kebab">Kabablar</button>
+    </div>
+
+    <h2 class="category-title">Səhər yeməkləri</h2>
+    <div class="menu-grid">
+      <div class="menu-item" data-category="sehər">
+        <img src="https://img.magnific.com/premium-photo/breakfast-table-top-viewfood-table-top-viewmuesli-with-berries-fried-eggsmeal-day_167368-1163.jpg" alt="Yunan salatı">
+        <div class="menu-info">
+          <h3>1 nəfər</h3>
+          <p>daxildir:</p>
+          <div class="price">10.00 AZN</div>
+        </div>
+      </div>
+      <div class="menu-item" data-category="sehər">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTiXBp8Fctz67gVfDMFbVPbDNyx1TIIKnzMeNkfL1zIT6Qvt1VvuUzhwL14&s=10" alt="Yunan salatı">
+        <div class="menu-info">
+          <h3>2 nəfər</h3>
+          <p>daxildir:</p>
+          <div class="price">18.00 AZN</div>
+        </div>
+      </div>
+
+      <div class="menu-item" data-category="sehər">
+        <img src="https://assets.gqindia.com/photos/5cdc1419306c1c618b6e3cc2/16:9/w_2560%2Cc_limit/breakfast-to-eat-top-image.jpg" alt="Yunan salatı">
+        <div class="menu-info">
+          <h3>3 nəfər</h3>
+          <p>daxildir:</p>
+          <div class="price">25.00 AZN</div>
+        </div>
+      </div>
+
+      <div class="menu-item" data-category="sehər">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTOmedI_YIR_iIdzJWHAEQmkroRGIdS2XtwVEFWJmGyn_JbZAuBNmJhfjVQ&s=10" alt="Yunan salatı">
+        <div class="menu-info">
+          <h3>4 nəfər</h3>
+          <p>daxildir:</p>
+          <div class="price">30.00 AZN</div>
+        </div>
+      </div>
+
+      <div class="menu-item" data-category="sehər">
+        <img src="https://ariqlamaq.az/wp-content/uploads/2019/08/yumurta-ile-ariqlamaq-4.jpg" alt="Yunan salatı">
+        <div class="menu-info">
+          <h3>Soyutma yumurta</h3>
+          <p></p>
+          <div class="price">1.50 AZN</div>
+        </div>
+      </div>
+
+      <div class="menu-item" data-category="sehər">
+        <img src="https://i.ytimg.com/vi/4KwLmm_DCU4/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLDHc2ejIlBNgNUqC8TF-C-1yT7iEQ" alt="Yunan salatı">
+        <div class="menu-info">
+          <h3>Pomidor yumurta</h3>
+          <p></p>
+          <div class="price">5.00 AZN</div>
+        </div>
+      </div>
+
+      <div class="menu-item" data-category="sehər">
+        <img src="https://t3.ftcdn.net/jpg/07/15/86/22/360_F_715862236_VHJPf0EQsXpxSaoMJKOlkqfDSWlkMTZW.jpg" alt="Yunan salatı">
+        <div class="menu-info">
+          <h3>Omlet</h3>
+          <p>İstəyə görə</p>
+          <div class="price">4.00 AZN</div>
+        </div>
+      </div>
+
+      <div class="menu-item" data-category="sehər">
+        <img src="https://i.lezzet.com.tr/images-xxlarge/sosisli-yumurta-tarifi-1482c50e-82ba-4a52-b85b-ec5c261720e9" alt="Yunan salatı">
+        <div class="menu-info">
+          <h3>Sosiska yumurta</h3>
+          <p></p>
+          <div class="price">5.00 AZN</div>
+        </div>
+      </div>
+
+      <div class="menu-item" data-category="sehər">
+        <img src="https://imgrosetta.yemek.com/file/255616/255616-1250x833.jpg" alt="Yunan salatı">
+        <div class="menu-info">
+          <h3>Sucuklu yumurta</h3>
+          <p></p>
+          <div class="price">5.00 AZN</div>
+        </div>
+      </div>
+
+      <div class="menu-item" data-category="sehər">
+        <img src="https://storage.georgia.travel/images/970x620/kaymagh-gnta.webp" alt="Yunan salatı">
+        <div class="menu-info">
+          <h3>Qaymaq</h3>
+          <p></p>
+          <div class="price">2.00 AZN</div>
+        </div>
+      </div>
+
+      <div class="menu-item" data-category="sehər">
+        <img src="https://www.acibadem.com.tr/hayat/Images/YayinMakaleler/balin-faydalari-nelerdir-bal-neye-iyi-gelir_606077_1.jpeg" alt="Yunan salatı">
+        <div class="menu-info">
+          <h3>Bal</h3>
+          <p></p>
+          <div class="price">2.00 AZN</div>
+        </div>
+      </div>
+
+      <div class="menu-item" data-category="sehər">
+        <img src="https://imageproxy.wolt.com/menu-images/645b4c34a3b96109282b3bab/c9ea4d9a-ef11-11ed-8bc2-668575e409bd_24.jpg" alt="Yunan salatı">
+        <div class="menu-info">
+          <h3>Pendir</h3>
+          <p></p>
+          <div class="price">3.00 AZN</div>
+        </div>
+      </div>
+
+      <div class="menu-item" data-category="sehər">
+        <img src="https://www.azcookbook.com/wp-content/uploads/2009/01/crepes-stuffed-with-meat1.jpg" alt="Yunan salatı">
+        <div class="menu-info">
+          <h3>Blinçik ətli</h3>
+          <p></p>
+          <div class="price">1.50 AZN</div>
+        </div>
+      </div>
+
+      <div class="menu-item" data-category="sehər">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQJMWaKo8-M9adEcYVNkD1NkiT2zRY7FQwO3w1h7Nz0Cg&s=10" alt="Yunan salatı">
+        <div class="menu-info">
+          <h3>Blinçik kəsmikli</h3>
+          <p></p>
+          <div class="price">1.00 AZN</div>
+        </div>
+      </div>
+
+    </div>
+
+    <h2 class="category-title">Salatlar</h2>
+    <div class="menu-grid">
+      <div class="menu-item" data-category="salat">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQxLFg_CM1ORBDLC_Wtdx1ufoa6mGOVlEzktHZpRdlK5w&s=10" alt="Steyk">
+        <div class="menu-info">
+          <h3>Turşu çeşidləri</h3>
+          <p></p>
+          <div class="price">3.00 AZN</div>
+        </div>
+      </div>
+
+      <div class="menu-item" data-category="salat">
+        <img src="https://www.thespruceeats.com/thmb/Qp0E8YL6sTG626Li4rb0Tu_fjvg=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/turkish-shepherds-salad-coban-salatasi-recipe-3274347-hero-01-d3f880b20d274e84b190e6005c221d00.jpg" alt="Steyk">
+        <div class="menu-info">
+          <h3>Çoban salatı</h3>
+          <p></p>
+          <div class="price">3.00 AZN</div>
+        </div>
+      </div>
+
+      <div class="menu-item" data-category="salat">
+        <img src="https://img.piri.net/piri/upload/1/2023/10/13/a0559da7-1_0af2f913.webp" alt="Steyk">
+        <div class="menu-info">
+          <h3>Çoban salatı pendirli</h3>
+          <p></p>
+          <div class="price">4.00 AZN</div>
+        </div>
+      </div>
+
+      <div class="menu-item" data-category="salat">
+        <img src="https://i.ytimg.com/vi/8RlkaasYnvI/maxresdefault.jpg" alt="Steyk">
+        <div class="menu-info">
+          <h3>Paytaxt salatı</h3>
+          <p></p>
+          <div class="price">4.00 AZN</div>
+        </div>
+      </div>
+
+      <div class="menu-item" data-category="salat">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDTMM7N9GStRjI8stD13GNNTVFVRrmR-0pAocZeyPF-Wggb6liRamB19M&s=10" alt="Steyk">
+        <div class="menu-info">
+          <h3>Toyuq salatı</h3>
+          <p></p>
+          <div class="price">4.00 AZN</div>
+        </div>
+      </div>
+
+      <div class="menu-item" data-category="salat">
+        <img src="https://i.ytimg.com/vi/h8So8G3MaL0/maxresdefault.jpg" alt="Steyk">
+        <div class="menu-info">
+          <h3>Manqal salatı</h3>
+          <p></p>
+          <div class="price">4.00 AZN</div>
+        </div>
+      </div>
+
+      <div class="menu-item" data-category="salat">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT_D-sdtG2CbdED2AqlKEPFRetKcXgr5h1jO6zSGm_saM9eDoO_6yT2xpWM&s=10" alt="Steyk">
+        <div class="menu-info">
+          <h3>Mimoza salatı</h3>
+          <p></p>
+          <div class="price">4.50 AZN</div>
+        </div>
+      </div>
+
+      <div class="menu-item" data-category="salat">
+        <img src="https://i.ytimg.com/vi/Gi3BNE6_a38/maxresdefault.jpg" alt="Steyk">
+        <div class="menu-info">
+          <h3>Gavalı salatı</h3>
+          <p></p>
+          <div class="price">4.50 AZN</div>
+        </div>
+      </div>
+
+      <div class="menu-item" data-category="salat">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSEMeV4KCPWyqYYWyeb9Gli7be0OE85NkU642Oz39ekwv_NAVgzM_t9UkU&s=10=" alt="Steyk">
+        <div class="menu-info">
+          <h3>Şuba salatı</h3>
+          <p>Balıq</p>
+          <div class="price">5.00 AZN</div>
+        </div>
+      </div>
+
+      <div class="menu-item" data-category="salat">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_0JO2dUYsOkc_kZ0Mc4chYg8A7FRJ7jjF8vXuuDt8rg&s=10" alt="Steyk">
+        <div class="menu-info">
+          <h3>Şuba salatı</h3>
+          <p>Toyuq</p>
+          <div class="price">4.50 AZN</div>
+        </div>
+      </div>
+
+      <div class="menu-item" data-category="salat">
+        <img src="https://i.ytimg.com/vi/KT_g_-ICfeg/maxresdefault.jpg" alt="Steyk">
+        <div class="menu-info">
+          <h3>Vineqret salatı</h3>
+          <p></p>
+          <div class="price">4.00 AZN</div>
+        </div>
+      </div>
+
+      <div class="menu-item" data-category="salat">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR6nKwBaO9-MwUK1P0Tn0S3x3Kuvg2k4CrNZxgTuJoveA&s=10" alt="Steyk">
+        <div class="menu-info">
+          <h3>Çuğundur salatı</h3>
+          <p></p>
+          <div class="price">4.00 AZN</div>
+        </div>
+      </div>
+
+      <div class="menu-item" data-category="salat">
+        <img src="https://greatvita.de/cdn/shop/articles/Sommerliche_Salat-Toppings_mit_Hanfsamen_und_Chia.jpg?v=1782379378&width=1100" alt="Steyk">
+        <div class="menu-info">
+          <h3>Mövsüm salatı</h3>
+          <p></p>
+          <div class="price">4.00 AZN</div>
+        </div>
+      </div>
+
+      <div class="menu-item" data-category="salat">
+        <img src="https://i.ytimg.com/vi/lEfOnzgdEVM/maxresdefault.jpg" alt="Steyk">
+        <div class="menu-info">
+          <h3>Nar salatı</h3>
+          <p></p>
+          <div class="price">4.50 AZN</div>
+        </div>
+      </div>
+
+      <div class="menu-item" data-category="salat">
+        <img src="https://evdar.az/wp-content/uploads/Dadli-v%C9%99-Yungul-Krevetkali-Sezar-Salati2.jpg" alt="Steyk">
+        <div class="menu-info">
+          <h3>Sezar salatı</h3>
+          <p>Toyuq</p>
+          <div class="price">8.00 AZN</div>
+        </div>
+      </div>
+
+    </div>
+
+    <h2 class="category-title">Kabablar</h2>
+    <div class="menu-grid">
+
+      <div class="menu-item" data-category="kebab">
+        <img src="https://konyatandir.com.tr/wp-content/uploads/2024/09/Adana-Durum.jpg" alt="Steyk">
+        <div class="menu-info">
+          <h3>Adana dürüm</h3>
+          <p></p>
+          <div class="price">4.00/6.00 AZN</div>
+        </div>
+      </div>
+
+      <div class="menu-item" data-category="kebab">
+        <img src="https://i.ytimg.com/vi/6UsfxinghS4/maxresdefault.jpg" alt="Steyk">
+        <div class="menu-info">
+          <h3>Antrikot (pirzola)</h3>
+          <p></p>
+          <div class="price">10.50 AZN</div>
+        </div>
+      </div>
+
+      <div class="menu-item" data-category="kebab">
+        <img src="https://keyfiasya.com.tr/wp-content/uploads/2024/09/MUBARK230-74-960x600-1.jpg" alt="Steyk">
+        <div class="menu-info">
+          <h3>Ciyər şiş (quzu)</h3>
+          <p></p>
+          <div class="price">7.50 AZN</div>
+        </div>
+      </div>
+
+      <div class="menu-item" data-category="kebab">
+        <img src="https://hezzinn.az/storage/01K1G7BYF5GHMY0V465QC9C3MX.jpg" alt="Steyk">
+        <div class="menu-info">
+          <h3>Pomidor</h3>
+          <p></p>
+          <div class="price">5.00 AZN</div>
+        </div>
+      </div>
+
+      <div class="menu-item" data-category="kebab">
+        <img src="https://imageproxy.wolt.com/menu/menu-images/5f0b3dfdef57edbc890b0b13/539e61c6-c46c-11ea-a6b4-f2231c1c8f97_img_5053.jpeg" alt="Steyk">
+        <div class="menu-info">
+          <h3>Badımcan kababı</h3>
+          <p></p>
+          <div class="price">5.00 AZN</div>
+        </div>
+      </div>
+
+      <div class="menu-item" data-category="kebab">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBRL3SMjE21_NkYdpZOHWAz3xvwOR9w0kHqHpkfMC-b1ej-w9n9XWpsiU&s=10" alt="Steyk">
+        <div class="menu-info">
+          <h3>Quzu şiş</h3>
+          <p></p>
+          <div class="price">9.50 AZN</div>
+        </div>
+      </div>
+
+      <div class="menu-item" data-category="kebab">
+        <img src="https://evdar.az/wp-content/uploads/Ev-S%C9%99raitind%C9%99-Tavada-V%C9%99-Sobada-Dana-Basdirma.jpg" alt="Steyk">
+        <div class="menu-info">
+          <h3>Can əti (dana basdırma)</h3>
+          <p></p>
+          <div class="price">10.50 AZN</div>
+        </div>
+      </div>
+
+      <div class="menu-item" data-category="kebab">
+        <img src="https://imageproxy.wolt.com/menu/menu-images/612647e7076f53b87a684b6d/b577b2c6-bee3-11ec-a211-3245d41931d0_tuyuq_lule.jpeg" alt="Steyk">
+        <div class="menu-info">
+          <h3>Toyuq lüləsi</h3>
+          <p></p>
+          <div class="price">8.00 AZN</div>
+        </div>
+      </div>
+
+      <div class="menu-item" data-category="kebab">
+        <img src="https://imageproxy.wolt.com/assets/68fb701352f5fcdd085b0bb1" alt="Steyk">
+        <div class="menu-info">
+          <h3>Toyuq qanadları</h3>
+          <p></p>
+          <div class="price">8.00 AZN</div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div id="about">
+        <h3>Haqqımızda</h3>
+        <p>Ləziz house Restoranı xxxx-ci ildən bəri sizə ən təzə məhsullardan hazırlanmış yeməklər təqdim edir. Ailəvi mühit və keyfiyyətli xidmət bizim prioritetimizdir.</p>
+      </div>
+      <div id="contact">
+        <h3>Əlaqə</h3>
+        <a href="tel:+994501234567">📞 +994 xx xxx xx xx</a>
+        <a href="mailto:info@lezzet.az">xxx@gmail.com</a>
+        <a href="#">📍 Bakı, Yeni Yasamal 2 Əsəd Əhmədov 28L</a>
+      </div>
+      <div>
+        <h3>İş saatları</h3>
+        <p>B.e - B. xx:xx - xx:xx</p>
+        <p>Bazar: xx:xx - xx:xx</p>
+      </div>
+    </div>
+    <div class="copyright">©️ 2026 Ləziz House Restoranı. Bütün hüquqlar qorunur.</div>
+  </footer>
+
+<script>
+  // FİLTR
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const menuItems = document.querySelectorAll('.menu-item');
+  const categoryTitles = document.querySelectorAll('.category-title');
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      
+      const filter = btn.dataset.filter;
+      menuItems.forEach(item => {
+        if(filter === 'all' || item.dataset.category === filter) {
+          item.style.display = 'block';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+
+      // Kateqoriya başlıqlarını da gizlət/göstər
+      categoryTitles.forEach(title => {
+        const nextGrid = title.nextElementSibling;
+        const visibleItems = nextGrid.querySelectorAll(`.menu-item[data-category="${filter}"]`);
+        if(filter === 'all' || visibleItems.length > 0) {
+          title.style.display = 'block';
+        } else {
+          title.style.display = 'none';
+        }
+      });
+    });
+  });
+
+  // DARK MODE
+  const themeToggle = document.getElementById('themeToggle');
+  const body = document.body;
+  
+  if(localStorage.getItem('theme') === 'dark') {
+    body.classList.add('dark');
+    themeToggle.textContent = '☀️';
+  }
+
+  themeToggle.addEventListener('click', () => {
+    body.classList.toggle('dark');
+    if(body.classList.contains('dark')) {
+      themeToggle.textContent = '☀️';
+      localStorage.setItem('theme', 'dark');
+    } else {
+      themeToggle.textContent = '🌙';
+      localStorage.setItem('theme', 'light');
+    }
+  });
+</script>
+</body>
+</html>
